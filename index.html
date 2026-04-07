@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estefanía 💖</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="canvas-container">
+        <div class="bg-gradient"></div>
+        <div class="stars" id="stars"></div>
+        <div class="shooting-stars" id="shootingStars"></div>
+    </div>
+
+    <main class="content">
+        <h1 class="main-title">Feliz Cumpleaños Estefanía</h1>
+
+        <div class="cake-section">
+            <div class="cake">
+                <div class="plate"></div>
+                <div class="layer l1"></div>
+                <div class="layer l2"></div>
+                <div class="layer l3"></div>
+                <div class="candle">
+                    <div class="flame" id="flame"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ui-controls">
+            <button class="btn-primary" onclick="openCard()">
+                <span class="icon">💌</span> Leer Mensaje
+            </button>
+            <button class="btn-secondary" onclick="sorpresa()">
+                <span class="icon">🎁</span> ¿Una sorpresa?
+            </button>
+        </div>
+
+        <div class="card-wrapper" id="cardWrapper">
+            <div class="card">
+                <div class="card-header">💖 Para ti</div>
+                <p>
+                    <strong>Estefanía</strong>,<br><br>
+                    Hoy no es un día cualquiera… es el día en que llegó alguien realmente especial.
+
+Tu sonrisa, tu forma de ser y esa luz que tienes hacen que todo sea más bonito.
+
+Deseo que este nuevo año te regale momentos increíbles, sueños cumplidos y mucha felicidad.<br><br>
+                    Deseo que este año sea el inicio de tus mejores aventuras. Que nunca falten motivos para sonreír.<br><br>
+                    <span class="ps">PD: Tu regalo te espera en persona... 🎁</span>
+                </p>
+                <button class="btn-close" onclick="openCard()">Cerrar</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

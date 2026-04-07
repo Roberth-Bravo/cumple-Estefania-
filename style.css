@@ -1,0 +1,142 @@
+:root {
+    --primary: #ff4f9a;
+    --secondary: #7000ff;
+    --glass: rgba(255, 255, 255, 0.1);
+    --text: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    background: #050505;
+    color: var(--text);
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Fondo Animado */
+.bg-gradient {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(45deg, #1a0033, #000, #33001b, #000);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    z-index: -3;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Estrellas Pro */
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    filter: blur(1px);
+    animation: pulse 3s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Título Estilizado */
+.main-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 20px;
+    background: linear-gradient(to right, #fff, var(--primary), #fff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 15px rgba(255, 79, 154, 0.5));
+}
+
+/* Contenedor Principal */
+.content {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Torta 3.0 */
+.cake { position: relative; width: 160px; height: 180px; transition: transform 0.5s; }
+.cake:hover { transform: scale(1.05); }
+
+.plate {
+    width: 200px; height: 20px; background: rgba(255,255,255,0.15);
+    border-radius: 50%; position: absolute; bottom: 0; left: -20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+.layer { position: absolute; left: 50%; transform: translateX(-50%); border-radius: 12px; border-bottom: 4px solid rgba(0,0,0,0.1); }
+.l1 { width: 160px; height: 50px; bottom: 10px; background: #c2185b; }
+.l2 { width: 130px; height: 45px; bottom: 55px; background: #e91e63; }
+.l3 { width: 100px; height: 40px; bottom: 95px; background: #f48fb1; }
+
+.candle { width: 10px; height: 35px; background: linear-gradient(#fff, #eee); position: absolute; bottom: 135px; left: 50%; transform: translateX(-50%); border-radius: 5px; }
+.flame {
+    width: 15px; height: 22px; background: #ffa000; border-radius: 50% 50% 20% 20%;
+    position: absolute; top: -20px; left: -2.5px;
+    box-shadow: 0 0 20px #ff6f00, 0 0 40px #ff6f00;
+    animation: flicker 0.2s infinite alternate;
+}
+
+@keyframes flicker {
+    from { transform: scale(1) rotate(-2deg); filter: brightness(1); }
+    to { transform: scale(1.1) rotate(2deg); filter: brightness(1.2); }
+}
+
+/* Botones Modernos */
+.ui-controls { display: flex; gap: 15px; margin-top: 30px; }
+button {
+    padding: 14px 24px; border: none; border-radius: 50px;
+    font-weight: 600; cursor: pointer; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex; align-items: center; gap: 8px; font-size: 0.9rem;
+}
+
+.btn-primary { background: var(--primary); color: white; box-shadow: 0 10px 20px rgba(255, 79, 154, 0.3); }
+.btn-secondary { background: rgba(255,255,255,0.1); color: white; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+
+button:hover { transform: translateY(-5px); box-shadow: 0 15px 25px rgba(0,0,0,0.3); }
+
+/* Tarjeta Glassmorphism */
+.card-wrapper {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+    display: flex; justify-content: center; align-items: center;
+    opacity: 0; pointer-events: none; transition: 0.5s; z-index: 100;
+}
+
+.card-wrapper.open { opacity: 1; pointer-events: auto; }
+
+.card {
+    background: rgba(25, 25, 25, 0.8);
+    backdrop-filter: blur(20px);
+    padding: 40px; border-radius: 30px; width: 90%; max-width: 400px;
+    border: 1px solid rgba(255,255,255,0.1);
+    transform: scale(0.8); transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card-wrapper.open .card { transform: scale(1); }
+
+.card-header { font-family: 'Dancing Script', cursive; font-size: 2rem; color: var(--primary); margin-bottom: 15px; }
+.card p { line-height: 1.6; font-weight: 300; margin-bottom: 20px; color: #ddd; }
+.ps { font-size: 0.8rem; color: var(--primary); font-style: italic; }
+
+.btn-close { background: none; color: #888; text-decoration: underline; font-size: 0.8rem; margin: 0 auto; display: block; }
